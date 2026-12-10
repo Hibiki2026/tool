@@ -177,7 +177,7 @@ function openPage(id){
 function goHome(){openPage("home")}
 
 // 連打測定
-let duration=5,count=0,running=false,tapStart=0,tapTimer=null;
+let duration=5,count=0,running=false,tapStart=0,tapTimer=null,countdownTimer=null;
 const tapArea=document.getElementById("tapArea");
 
 function choose(n){
@@ -185,8 +185,14 @@ function choose(n){
  duration=n;
  resetTap();
 }
+function cancelTapCountdown(){
+ clearInterval(countdownTimer);
+ countdownTimer=null;
+}
 function resetTap(){
+ cancelTapCountdown();
  clearInterval(tapTimer);
+ tapTimer=null;
  running=false;count=0;
  document.getElementById("count").textContent="0";
  document.getElementById("timer").textContent=duration.toFixed(2);
@@ -196,44 +202,49 @@ function resetTap(){
  tapArea.textContent="ここを連打！";
 }
 function startTap(){
- if(running)return;
+ if(running||countdownTimer!==null)return;
  resetTap();
  document.getElementById("start").disabled=true;
- let n=3;
- document.getElementById("status").textContent="3";
- const cd=setInterval(()=>{
-  n--;
-  if(n>0){
-   document.getElementById("status").textContent=n;
+ const status=document.getElementById("status");
+ const countdownEnd=performance.now()+3000;
+ status.textContent="3";
+ countdownTimer=setInterval(()=>{
+  const remaining=countdownEnd-performance.now();
+  if(remaining>0){
+   status.textContent=Math.ceil(remaining/1000);
    return;
   }
-  if(n===0){
-   document.getElementById("status").textContent="GO!";
-   return;
-  }
-  clearInterval(cd);
+  cancelTapCountdown();
   beginTap();
- },1000);
+ },50);
+}
+function finishTap(){
+ running=false;
+ clearInterval(tapTimer);
+ tapTimer=null;
+ document.getElementById("timer").textContent="0.00";
+ tapArea.disabled=true;
+ tapArea.textContent="終了！";
+ document.getElementById("status").textContent=`結果：${count}回`;
+ document.getElementById("start").disabled=false;
 }
 function beginTap(){
  running=true;count=0;tapStart=performance.now();
  tapArea.disabled=false;
  tapArea.textContent="TAP!";
- document.getElementById("status").textContent="連打中！";
+ const status=document.getElementById("status");
+ status.textContent="GO!";
  tapTimer=setInterval(()=>{
-  const left=Math.max(0,duration-(performance.now()-tapStart)/1000);
+  const elapsed=performance.now()-tapStart;
+  const left=duration-elapsed/1000;
+  if(left<=0){finishTap();return;}
   document.getElementById("timer").textContent=left.toFixed(2);
-  if(left<=0){
-   running=false;clearInterval(tapTimer);
-   tapArea.disabled=true;
-   tapArea.textContent="終了！";
-   document.getElementById("status").textContent=`結果：${count}回`;
-   document.getElementById("start").disabled=false;
-  }
+  if(elapsed>=1000&&status.textContent==="GO!")status.textContent="連打中！";
  },20);
 }
 tapArea.addEventListener("pointerdown",e=>{
  if(!running)return;
+ if(performance.now()-tapStart>=duration*1000){finishTap();return;}
  e.preventDefault();
  count++;
  document.getElementById("count").textContent=count;

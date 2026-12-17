@@ -1,0 +1,42 @@
+.board{position:relative;aspect-ratio:1}
+.board canvas{position:absolute;inset:0;width:100%;height:100%}
+#gear{margin-left:auto;padding:0;border:none;background:none;box-shadow:0 2px 5px #1232}
+body:has(dialog[open]){overflow:hidden}
+dialog{width:min(500px,96%);max-width:none;max-height:91vh;max-height:91dvh;border:0;border-radius:26px;padding:0;color:#161619;background:#f2f2f7;box-shadow:0 20px 90px #0d163342;font:16px -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;overscroll-behavior:contain;--blue:#0069df}
+dialog[open]{animation:rise .25s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+dialog::backdrop{background:#14182c50;backdrop-filter:blur(5px)}
+.top{position:sticky;top:0;z-index:1;display:grid;align-items:center;height:60px;background:#f2f2f7ed;backdrop-filter:blur(18px);border-bottom:1px solid #dddde3}
+.top h2{text-align:center;font:600 18px -apple-system,BlinkMacSystemFont,sans-serif}
+dialog button{border:0;color:var(--blue);font-weight:500;background:none;padding:0 10px}
+#done{position:absolute;right:12px;font-weight:600}
+.prefs{padding:0 clamp(10px,4vw,22px) 12px}
+.prefs h3,.prefs p{margin:18px 14px 7px;color:#64646c;font-size:13px;font-weight:400}
+.group,#reset{background:white;border-radius:16px;overflow:hidden}
+.group>label,.setting,.volume{display:flex;align-items:center;min-height:52px;margin:0 0 0 15px;padding-right:15px;gap:8px;font-size:16px}
+.group>*+*{border-top:1px solid #e6e6eb}
+.setting label{margin:0;font-size:inherit}
+.segments,#styles{display:flex;gap:2px}
+.segments{background:#eeeef2;border-radius:10px;padding:3px;margin-left:auto}
+.segments button{min-height:34px;font-size:14px;padding:0 10px;color:#18181b;border-radius:8px}
+.segments [aria-pressed=true]{background:white;box-shadow:0 1px 4px #0002}
+#styles{padding:10px;gap:5px}
+#styles button{flex:1;min-width:0;padding:5px 0 8px;font-size:13px;flex-direction:column;gap:1px;color:#303039;border:2px solid transparent}
+#styles canvas{width:min(13vw,60px)}
+#styles [aria-pressed=true]{background:#eef6ff;border-color:var(--blue);color:var(--blue)}
+dialog input[role=switch]{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:20px;background:#e4e4e9;margin-left:auto;cursor:pointer;transition:background .2s}
+dialog input[role=switch]:checked{background:#34c759}
+dialog input[role=switch]:before{content:"";display:block;width:27px;height:27px;margin:2px;background:white;border-radius:50%;box-shadow:0 2px 5px #0003;transition:transform .2s}
+dialog input[role=switch]:checked:before{transform:translateX(20px)}
+output{color:#74747d;margin-left:auto;font-variant-numeric:tabular-nums}
+#test{font-size:14px;padding-right:0}
+.volume{border:none;min-height:42px;padding-bottom:8px;color:#85858c}
+#vol{appearance:none;-webkit-appearance:none;background:transparent;height:36px;min-width:0;flex:1;cursor:pointer}
+#vol::-webkit-slider-runnable-track{height:6px;background:linear-gradient(to right,var(--blue) var(--v),#dedee4 var(--v));border-radius:5px}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;width:27px;height:27px;border-radius:50%;background:white;margin-top:-10px;box-shadow:0 1px 6px #0004}
+#vol::-moz-range-track{background:#dedee4;height:6px}
+#vol::-moz-range-progress{background:var(--blue);height:6px}
+#reset{margin-top:20px;width:100%;height:50px}
+@media(max-width:540px){dialog{margin:auto auto 0;width:100%;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}.segments button{font-size:13px;padding:0 6px}.group>label,.setting{font-size:15px}.prefs{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}dialog *{transition:none!important}}
+#big{width:100%;height:100%;position:absolute;inset:0}.board{width:100%}#styles button{white-space:nowrap}#test:disabled{opacity:.45}

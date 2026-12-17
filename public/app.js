@@ -44,7 +44,7 @@ function measure(d){
  for(let j=0;j<=n;j++){
  const t=j/n,q=p.getPointAtLength(len*t);
  const press=.43+.57*Math.min(1,t*len/4)+.14*Math.sin(t*6.28+.5);
- points.push({x:q.x,y:q.y,t,press,grain:Math.sin(j*87.31)*.14})
+ points.push({x:q.x,y:q.y,t,press})
  }
  const end=points[n],prev=points[Math.max(0,n-10)];
  const flick=end.x<prev.x-.8||end.y<prev.y-1;
@@ -89,7 +89,7 @@ function trace(c,m,start,end,style,color){
  const pts=m.points,n=pts.length-1;
  c.fillStyle=color;
  for(let j=start;j<=Math.min(n,end);j++){
- const {x,y,t,press,grain,room=1}=pts[j];
+ const {x,y,t,press,room=1}=pts[j];
  const adjustment=[1,.58,.17,1][style]*[.81,.94,1][pref.weight];
  const k=scale[pref.weight]*(1-(1-room)*adjustment);
  let w=1.43,h=w,angle=0;
@@ -97,7 +97,7 @@ function trace(c,m,start,end,style,color){
  const tail=Math.min(1,(1-t)*m.len/(m.flick?10:4));
  const pressure=press*(m.flick ? .08+.92*tail:1+.16*(1-tail));
  w=2.65*pressure;h=1.67*pressure;angle=-.82;
- }else if(style===2){w=.89+grain;h=.91-grain}
+ }else if(style===2){w=h=.90}
  else if(style===3){w=3.25;h=1.38;angle=-1.06}
  c.beginPath();c.ellipse(x,y,w*k,h*k,angle,0,7);c.fill()
  }
